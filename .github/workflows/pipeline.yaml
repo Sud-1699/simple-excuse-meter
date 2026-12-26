@@ -15,7 +15,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Install dependencies
+      - name: Install angular cli
+        run: npm install @angular/cli
+      - name: Install project dependencies
         run: npm ci
       - name: Run test case
         run: ng test --no-watch
@@ -30,7 +32,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Install dependencies
+      - name: Install angular cli
+        run: npm install @angular/cli
+      - name: Install project dependencies
         run: npm ci
       - name: Build angular app
         run: npx ng build --configuration production --base-href /simple-excuse-meter/
