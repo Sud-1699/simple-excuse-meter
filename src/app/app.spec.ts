@@ -19,6 +19,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, simple-excuse-meter');
+    expect(compiled.querySelector('mat-card-title')?.textContent).toContain('Excuse 0 Generator');
   });
 });
