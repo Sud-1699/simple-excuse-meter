@@ -1,0 +1,51 @@
+name: Angular app CI/CD Pipeline
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+jobs:
+  test:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+      - name: Set up node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run test case
+        run: ng test --no-watch
+  build:
+    needs: test
+    runs-on: ubuntu-slim
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v6
+      - name: Set up node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build angular app
+        run: npx ng build --configuration production --base-href /simple-excuse-meter/
+      - name: Upload build artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist/simple-excuse-meter/browser
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-slim
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
