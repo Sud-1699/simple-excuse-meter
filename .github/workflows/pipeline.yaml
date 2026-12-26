@@ -42,6 +42,10 @@ jobs:
     needs: build
     if: github.event_name == 'push'
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
